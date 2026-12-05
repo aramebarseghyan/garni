@@ -10,17 +10,22 @@ const navItems = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-stone-800 bg-stone-950/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <header className="sticky top-0 z-30 border-b border-stone-800/90 bg-stone-950/80 shadow-[0_10px_40px_rgba(0,0,0,.18)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <NavLink
           to="/"
           end
-          className="text-xl font-bold tracking-wide text-amber-400"
+          className="group flex items-center gap-3 text-lg font-bold tracking-wide text-white"
         >
-          Храм Гарни
+          <span className="grid h-9 w-9 place-items-center rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-400/25 to-amber-600/5 text-sm text-amber-300 shadow-[0_8px_30px_rgba(245,158,11,.08)] transition group-hover:-translate-y-0.5">
+            Г
+          </span>
+          <span>
+            Храм <span className="text-amber-400">Гарни</span>
+          </span>
         </NavLink>
 
-        <nav className="flex flex-wrap items-center gap-2">
+        <nav className="order-2 flex w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-xl border border-stone-800/80 bg-stone-900/60 p-1 sm:order-none sm:w-auto sm:overflow-visible">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
