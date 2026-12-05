@@ -47,24 +47,24 @@ export default function ArchitecturePage() {
           </h2>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-stone-950 shadow-2xl sm:rounded-3xl">
-          <div className="relative h-72 w-full select-none sm:h-[430px] lg:h-[520px]">
-            {/* Фото ПОСЛЕ целиком */}
+        <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-stone-900 shadow-2xl sm:rounded-3xl">
+          <div className="relative h-80 w-full select-none sm:h-[460px] lg:h-[540px]">
+            {/* Фото ПОСЛЕ */}
             <img
               src={architectureData.comparison.afterImage}
               alt={architectureData.comparison.afterLabel}
-              className="h-full w-full object-contain object-center"
+              className="h-full w-full object-cover object-center"
             />
 
-            {/* Фото ДО целиком с обрезкой по ползунку */}
+            {/* Фото ДО с обрезкой по ползунку */}
             <div
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-              className="absolute inset-0 bg-stone-950"
+              className="absolute inset-0"
             >
               <img
                 src={architectureData.comparison.beforeImage}
                 alt={architectureData.comparison.beforeLabel}
-                className="h-full w-full object-contain object-center"
+                className="h-full w-full object-cover object-top"
               />
             </div>
 
@@ -73,16 +73,16 @@ export default function ArchitecturePage() {
               style={{ left: `${sliderPos}%` }}
               className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.9)]"
             >
-              <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-amber-300 bg-stone-950 px-2 py-0.5 text-[11px] font-bold text-amber-300 shadow-lg sm:px-2.5 sm:py-1 sm:text-xs">
+              <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-amber-300 bg-stone-950 px-2.5 py-1 text-xs font-bold text-amber-300 shadow-lg">
                 ⇆
               </div>
             </div>
 
             {/* Подписи углов */}
-            <span className="absolute left-2.5 top-2.5 max-w-[44%] truncate rounded-lg bg-stone-950/90 px-2.5 py-1 text-[10px] font-semibold text-stone-200 backdrop-blur-md sm:left-4 sm:top-4 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs">
+            <span className="absolute left-3 top-3 max-w-[44%] truncate rounded-lg bg-stone-950/90 px-2.5 py-1 text-[10px] font-semibold text-stone-200 backdrop-blur-md sm:left-4 sm:top-4 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs">
               {architectureData.comparison.beforeLabel}
             </span>
-            <span className="absolute right-2.5 top-2.5 max-w-[44%] truncate rounded-lg bg-amber-500/95 px-2.5 py-1 text-[10px] font-bold text-stone-950 sm:right-4 sm:top-4 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs">
+            <span className="absolute right-3 top-3 max-w-[44%] truncate rounded-lg bg-amber-500/95 px-2.5 py-1 text-[10px] font-bold text-stone-950 sm:right-4 sm:top-4 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs">
               {architectureData.comparison.afterLabel}
             </span>
           </div>

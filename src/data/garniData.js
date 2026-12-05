@@ -145,7 +145,7 @@ export const architectureData = {
     beforeImage:
       "https://images.squarespace-cdn.com/content/v1/54412118e4b03de3b6796773/1533891363780-BJN8DO6PVAYMYDQEU2OL/Nemrut-Baghdasaryan-003.jpg",
     afterImage:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3BnvoJCLFAOH_W6v4mXqfCzhPohKYxvWnQe1OdtDhuAg1RoCmjP2piQM&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYn761d7UI6ZIy4lS1Wih185B_co2b9M4OE6kyent-ew&s=10",
     beforeLabel: "Храм Гарни в руинах (1910 г.)",
     afterLabel: "После реставрации (1975 г.)",
   },
