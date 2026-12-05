@@ -1,126 +1,175 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { homeData } from "../data/garniData";
+import LightboxModal from "./LightboxModal";
 
 export default function HomePage() {
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+
   return (
-    <section className="space-y-10">
-      <div className="overflow-hidden rounded-3xl border border-stone-800 bg-gradient-to-br from-stone-900 via-stone-900 to-amber-950/30">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-medium text-amber-300">
-              Проектная работа по русскому языку
+    <div className="space-y-14 animate-fade-up">
+      {/* Hero-блок с фоновым фото */}
+      <section className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-stone-900 shadow-2xl">
+        <div className="relative h-[440px] sm:h-[500px] w-full">
+          <img
+            src={homeData.heroImage}
+            alt={homeData.title}
+            className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/75 to-stone-950/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/45 to-transparent" />
+
+          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 lg:p-12">
+            <span className="w-fit rounded-full border border-amber-400/40 bg-amber-500/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300 backdrop-blur-md">
+              {homeData.badge}
             </span>
 
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
               {homeData.title}
             </h1>
 
-            <p className="mt-3 text-lg font-medium text-amber-300/90">
+            <p className="mt-3 max-w-2xl text-base font-medium text-amber-200/90 sm:text-lg">
               {homeData.subtitle}
             </p>
 
-            <p className="mt-4 leading-relaxed text-stone-300">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-base">
               {homeData.intro}
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/history"
-                className="rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+                className="rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-stone-950 shadow-lg shadow-amber-500/25 transition hover:-translate-y-0.5 hover:bg-amber-400"
               >
-                Изучить историю
-              </Link>
-              <Link
-                to="/architecture"
-                className="rounded-xl border border-stone-700 bg-stone-800/80 px-5 py-3 text-sm font-semibold text-stone-100 transition hover:border-amber-400/50 hover:bg-stone-800"
-              >
-                Архитектура
+                Исследовать историю →
               </Link>
               <Link
                 to="/quiz"
-                className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 text-sm font-semibold text-amber-300 transition hover:bg-amber-500/20"
+                className="rounded-xl border border-stone-700 bg-stone-900/80 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-amber-400/50 hover:text-amber-300"
               >
                 Пройти викторину
               </Link>
             </div>
           </div>
-
-          <div className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-2xl border border-stone-700/80 bg-stone-950 shadow-xl">
-              <img
-                src={homeData.heroImage}
-                alt={homeData.title}
-                className="h-64 w-full object-cover sm:h-72"
-              />
-              <figcaption className="px-4 py-2.5 text-xs text-stone-400">
-                {homeData.heroCaption}
-              </figcaption>
-            </figure>
-          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {homeData.highlights.map((item) => (
+      {/* Ключевые цифры */}
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {homeData.highlights.map((item, idx) => (
           <div
             key={item.label}
-            className="rounded-2xl border border-stone-800 bg-stone-900/70 p-5"
+            style={{ animationDelay: `${idx * 80}ms` }}
+            className="glass-card rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-400/40 animate-fade-up"
           >
-            <div className="text-2xl font-bold text-amber-400">
-              {item.value}
-            </div>
-            <div className="mt-1 text-sm font-medium text-white">
+            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">
               {item.label}
-            </div>
-            <div className="mt-0.5 text-xs text-stone-400">{item.detail}</div>
+            </p>
+            <p className="mt-2 bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-3xl font-extrabold text-transparent">
+              {item.value}
+            </p>
+            <p className="mt-1.5 text-xs text-stone-300">{item.detail}</p>
           </div>
         ))}
-      </div>
+      </section>
 
-      <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-white">
-          Три главных факта о храме
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
+      {/* Удивительные факты */}
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              Секреты памятника
+            </p>
+            <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+              Почему Гарни уникален
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
           {homeData.facts.map((fact) => (
-            <article
+            <div
               key={fact.title}
-              className="rounded-2xl border border-stone-800 bg-stone-900/70 p-6"
+              className="group rounded-2xl border border-stone-800 bg-stone-900/60 p-6 transition duration-300 hover:border-amber-500/40 hover:bg-stone-900"
             >
-              <h3 className="text-lg font-semibold text-amber-300">
+              <span className="inline-block rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">
+                {fact.tag}
+              </span>
+              <h3 className="mt-3 text-xl font-bold text-white group-hover:text-amber-300 transition">
                 {fact.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-300">
                 {fact.text}
               </p>
-            </article>
+            </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-white">Фотогалерея комплекса</h2>
-        <div className="grid gap-5 md:grid-cols-3">
+      {/* Интерактивная галерея с увеличением */}
+      <section className="space-y-6">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            Фотогалерея (нажмите для увеличения)
+          </p>
+          <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+            Виды комплекса и ущелья Азат
+          </h2>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
           {homeData.gallery.map((photo) => (
-            <figure
+            <button
               key={photo.title}
-              className="overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/70"
+              type="button"
+              onClick={() => setSelectedPhoto(photo)}
+              className="group overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/80 text-left transition duration-300 hover:-translate-y-1 hover:border-amber-400/50"
             >
-              <img
-                src={photo.image}
-                alt={photo.title}
-                className="h-48 w-full object-cover transition duration-300 hover:scale-105"
-              />
-              <figcaption className="p-4">
-                <div className="font-semibold text-white">{photo.title}</div>
-                <p className="mt-1 text-xs leading-relaxed text-stone-400">
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={photo.image}
+                  alt={photo.title}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                />
+                <span className="absolute bottom-3 right-3 rounded-lg bg-stone-950/80 px-2.5 py-1 text-xs text-amber-300 opacity-0 transition group-hover:opacity-100">
+                  🔍 Увеличить
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="text-lg font-bold text-white">{photo.title}</h3>
+                <p className="mt-1.5 text-sm text-stone-400">
                   {photo.description}
                 </p>
-              </figcaption>
-            </figure>
+              </div>
+            </button>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Памятка путешественнику */}
+      <section className="glass-card rounded-3xl p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-white sm:text-2xl">
+          Справка о заповеднике «Гарни»
+        </h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {homeData.visitorInfo.map((info) => (
+            <div
+              key={info.label}
+              className="rounded-2xl border border-stone-800 bg-stone-950/60 p-4"
+            >
+              <p className="text-xs text-stone-400">{info.label}</p>
+              <p className="mt-1 text-sm font-semibold text-amber-200">
+                {info.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <LightboxModal
+        item={selectedPhoto}
+        onClose={() => setSelectedPhoto(null)}
+      />
+    </div>
   );
 }
