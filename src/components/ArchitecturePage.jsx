@@ -44,19 +44,19 @@ export default function ArchitecturePage() {
 
   return (
     <div className="space-y-10 sm:space-y-12 animate-fade-up">
-      {/* Zagolovok */}
+      {/* Заголовок */}
       <section className="glass-card rounded-2xl p-5 sm:rounded-3xl sm:p-10">
         <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
-          Ellinizm i bazal't
+          Эллинизм и базальт
         </span>
         <h1 className="mt-3 text-2xl font-extrabold text-white sm:text-4xl">
-          Arkhitektura i ansambl' Garni
+          Архитектура и ансамбль Гарни
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-300 sm:text-base">
           {architectureData.intro}
         </p>
 
-        {/* Tochnye razmery khrama */}
+        {/* Точные размеры храма */}
         <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
           {architectureData.dimensions.map((dim) => (
             <div
@@ -72,14 +72,14 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      {/* Interaktivnoye sravneniye s peretagivaniyem shtorki */}
+      {/* Интерактивное сравнение с перетягиванием шторки */}
       <section className="space-y-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
-            Interaktivnoye sravneniye · Tyanite shtorku po tsentru
+            Интерактивное сравнение · Тяните шторку по центру
           </p>
           <h2 className="mt-1 text-xl font-bold text-white sm:text-2xl">
-            Vozrozhdeniye iz ruin (1910 vs 1975)
+            Возрождение из руин (1910 vs 1975)
           </h2>
         </div>
 
@@ -93,7 +93,7 @@ export default function ArchitecturePage() {
             style={{ touchAction: "none" }}
             className="relative h-80 w-full cursor-ew-resize select-none sm:h-[460px] lg:h-[540px]"
           >
-            {/* Foto POSLE */}
+            {/* Фото ПОСЛЕ */}
             <img
               src={architectureData.comparison.afterImage}
               alt={architectureData.comparison.afterLabel}
@@ -101,7 +101,7 @@ export default function ArchitecturePage() {
               className="h-full w-full object-cover object-center"
             />
 
-            {/* Foto DO s obrezkoy po shtorke */}
+            {/* Фото ДО с обрезкой по шторке */}
             <div
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               className="absolute inset-0"
@@ -114,7 +114,7 @@ export default function ArchitecturePage() {
               />
             </div>
 
-            {/* Vertikal'naya shtorka i ruchka po tsentru */}
+            {/* Вертикальная шторка и ручка по центру */}
             <div
               style={{ left: `${sliderPos}%` }}
               className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.9)]"
@@ -130,7 +130,7 @@ export default function ArchitecturePage() {
               </div>
             </div>
 
-            {/* Podpisi uglov */}
+            {/* Подписи углов */}
             <span className="pointer-events-none absolute left-3 top-3 z-10 max-w-[44%] truncate rounded-lg bg-stone-950/90 px-2.5 py-1 text-[10px] font-semibold text-stone-200 backdrop-blur-md sm:left-4 sm:top-4 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs">
               {architectureData.comparison.beforeLabel}
             </span>
@@ -147,14 +147,14 @@ export default function ArchitecturePage() {
               step="0.5"
               value={sliderPos}
               onChange={(e) => setSliderPos(Number(e.target.value))}
-              aria-label="Sravneniye izobrazheniy"
+              aria-label="Сравнение изображений"
               className="h-2 w-full cursor-ew-resize accent-amber-400"
             />
           </div>
         </div>
       </section>
 
-      {/* Arkhitekturnyye osobennosti */}
+      {/* Архитектурные особенности */}
       <section className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
         {architectureData.features.map((feat) => (
           <div
@@ -174,10 +174,10 @@ export default function ArchitecturePage() {
         ))}
       </section>
 
-      {/* Pamyatniki ryadom */}
+      {/* Памятники рядом */}
       <section className="space-y-5 sm:space-y-6">
         <h2 className="text-xl font-bold text-white sm:text-2xl">
-          Drugiye sokrovishcha kompleksa i ushchel'ya
+          Другие сокровища комплекса и ущелья
         </h2>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
           {architectureData.nearby.map((place) => (
