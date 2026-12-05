@@ -6,6 +6,14 @@ export default function ArchitecturePage() {
   const [sliderPos, setSliderPos] = useState(50);
   const [selectedItem, setSelectedItem] = useState(null);
 
+  const handleCardClick = (e, place) => {
+    e.currentTarget.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+    setSelectedItem(place);
+  };
+
   return (
     <div className="space-y-10 sm:space-y-12 animate-fade-up">
       {/* Заголовок */}
@@ -130,7 +138,7 @@ export default function ArchitecturePage() {
           {architectureData.nearby.map((place) => (
             <div
               key={place.title}
-              onClick={() => setSelectedItem(place)}
+              onClick={(e) => handleCardClick(e, place)}
               className="group cursor-pointer overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/80 transition hover:border-amber-400/50 sm:rounded-3xl"
             >
               <div className="h-52 overflow-hidden sm:h-60">
